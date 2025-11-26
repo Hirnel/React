@@ -1,0 +1,44 @@
+services:
+
+  erden-api:
+    container_name: erden-api
+    image: node:20.17.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./api_erden:/var/www
+    depends_on:
+      - erden-db
+    working_dir: /var/www
+    command: bash -c "npm install && npm run dev"
+    networks:
+      - my-network
+
+  erden-web:
+    container_name: erden-web
+    image: node:20.17.0
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web_erden:/var/www
+    working_dir: /var/www
+    command: bash -c "npm install && npm run dev"
+    networks:
+      - my-network
+
+  erden-db:
+    container_name: erden-db
+    image: mongo:noble
+    ports:
+      - "27017:27017"
+    volumes:
+      - erdendb:/data/db
+    networks:
+      - my-network
+
+volumes:
+  erdendb:
+
+networks:
+  my-network:
+    driver: bridge
